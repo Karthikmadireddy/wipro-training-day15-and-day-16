@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id  = "welcome">Default Text </h1>
+    <button id = "changetext">change the html content</button>
+    <script>
+        const button = document.getElementById("changetext");
+        button.addEventListener("click", function()
+        {
+            document.getElementById("welcome").innerHTML = "we have changed the text";
+        }
+        );
+    </script>
+</body>

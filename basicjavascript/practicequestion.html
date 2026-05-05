@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let cart =[{id:1,name:"Laptop", price:60000 ,qty:2,category:"Electronics"},
+                   {id:2,name:"Mouse", price:500 ,qty:5,category:"Electronics"},
+                   {id:3,name:"Keyboard", price:1000 ,qty:3,category:"Electronics"},
+                   {id:4,name:"Monitor", price:15000 ,qty:2,category:"Electronics"},
+
+                ];
+        let productnames = cart.map(item => item.name);
+        console.log(`productnames : ${productnames.join(",")}`);
+
+        let totalPrice = cart.reduce((total, item) => total + (item.price * item.qty),0);
+        console.log(`Total Price: ₹${totalPrice}`);
+
+
+        let price = Number(prompt("Enter the price to filter"));
+        let filteredproducts = cart.filter(item => item.price > price);
+        console.log(`Filtered Products:`);
+        filteredproducts.forEach(item =>
+        console.log(`${item.name} - ₹${item.price}`));
+
+
+        let calculateTotalItems = () => cart.reduce((total, item) => total + item.qty, 0);
+        console.log(`Total Items Quantity: ${calculateTotalItems()}`);
+
+        console.log(`
+        Product names = ${productnames.join(",")}
+        Total cost = ${totalPrice}
+        Total quantity = ${calculateTotalItems()}`);
+
+    </script>
+</body>
+</html>

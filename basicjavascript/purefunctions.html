@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let salaries = [45000, 67000, 36000];
+
+
+        let incrementsalaries = (arr) => arr.map(salary => salary + 1000);
+
+        let newsalaries = incrementsalaries(salaries);
+
+        document.writeln(` new salaries will be: ${newsalaries} <br>`);
+
+        
+
+
+        const getHighlyPaid = (arr) => 
+        arr.filter(salary => salary > 50000);
+
+        let highlyPaid = getHighlyPaid(salaries);
+
+        document.writeln(`Highly paid employees: ${highlyPaid} <br>`);
+
+
+        
+        let getTotalSalary = (arr) => 
+        arr.reduce((total, salary) => total + salary, 0);
+
+        let totalSalary = getTotalSalary(salaries);
+
+        document.writeln(`Total salary: ${totalSalary} <br>`);
+    </script>
+</body>
+</html>

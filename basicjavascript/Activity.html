@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management System</title>
+    <link href ="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <body class="bg-light">
+
+<div class="container mt-4">
+
+    <h2>Employee Dashboard</h2>
+
+    <!-- FORM -->
+    <input type="hidden" id="id">
+
+    <input type="text" id="name" placeholder="Name" class="form-control mb-2">
+    <input type="email" id="email" placeholder="Email" class="form-control mb-2">
+
+    <button onclick="saveEmployee()" class="btn btn-primary mb-3">Submit</button>
+
+    <!-- TABLE -->
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+
+            </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+
+</div>
+    <script>
+        const API = "https://jsonplaceholder.typicode.com/users";
+        let employees = [];
+
+        async function loadEmployees() {
+            try{
+                const response = await fetch(API);
+                const data = await response.json();
+
+                employees = data;
+                showData();
+            }
+            catch (error) {
+                console.log("Error loading data");
+            }
+        }
+
+        function showData(){
+            let rows = employees.map(emp => `
+            <tr>
+                <td>${emp.name}</td>
+                <td>${emp.email}</td>
+                <td>
+                    <button onClick="editemployee(${emp.id})">Edit</button>
+                    <button onClick="deleteemployee(${emp.id})">Delete</button>
+                </td>
+            </tr>
+            `).join("");
+            document.getElementById("tablebody").innerHTML = rows;
+        
+        }
+        async function editemployee(id) {
+            const emp = employees.find(e => e.id === id);
+            document.getElementById("id").value = emp.id;
+            document.getElementById("name").value = emp.name;
+            document.getElementById("email").value = emp.email;
+        }
+        async function deleteemployee(id) {
+            if(!confirm("DELETE?"))
+            return;
+            try {
+                await fetch(API + "/" + id, {method: "DELETE"});
+                employees = employees.filter(e => e.id !== id);
+                showData();
+            }
+            catch (error) {
+                alert("Error deleting");
+            }
+        }
+        async function saveemployee() {
+            const id = document.getElementById("id").value;
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+
+            const emp = {name, email};
+            try{
+                if(id) {
+                    await fetch(API + "/" + id, {method: "PUT", body: JSON.stringify(emp), 
+                    headers: {"Content-Type":"application/json"}});
+                    employees = employees.map(e => e.id == id? { ...e, ...emp} : e);
+
+                }
+                else {
+                    const response = await fetch(API, {method: "POST", body: JSON.stringify(emp), 
+                    headers: {"Content-Type": "application/json"}
+                });
+                const newEmp = await response.json();
+                employees.push(newEmp);
+                }
+                clearForm();
+                showData();
+                
+            }
+            catch (error) {
+                alert("Error saving data");
+            }
+        }
+        function clearForm() {
+            document.getElementById("id").value = "";
+            document.getElementById("name").value = "";
+            document.getElementById("email").value = "";
+        }
+        loadEmployees();
+
+    </script>
+</body>
+</html>
